@@ -1,28 +1,36 @@
-import java.util.Scanner;
+// Program to print whether numbers are Odd or Even from 1 to user input
 
-// Program to perform basic arithmetic operations
+import java.util.Scanner;
 
 class level2a {
     public static void main(String[] args) {
 
+        // Create Scanner object
         Scanner input = new Scanner(System.in);
 
-        double number1, number2;
-        double addition, subtraction, multiplication, division;
+        // Get input from user
+        System.out.print("Enter a number: ");
+        int number = input.nextInt();
 
-        System.out.print("Enter First Number: ");
-        number1 = input.nextDouble();
+        // Check if the number is a natural number
+        if (number > 0) {
 
-        System.out.print("Enter Second Number: ");
-        number2 = input.nextDouble();
+            // Loop from 1 to the entered number
+            for (int i = 1; i <= number; i++) {
 
-        addition = number1 + number2;
-        subtraction = number1 - number2;
-        multiplication = number1 * number2;
-        division = number1 / number2;
+                // Check if number is even or odd
+                if (i % 2 == 0) {
+                    System.out.println(i + " is Even");
+                } else {
+                    System.out.println(i + " is Odd");
+                }
+            }
 
-        System.out.println("The addition, subtraction, multiplication, and division value of " + number1 + " and " + number2 + " is " + addition + ", " + subtraction + ", " + multiplication + ", and " + division);
+        } else {
+            System.out.println("The number is not a natural number.");
+        }
 
+        // Close scanner
         input.close();
     }
 }

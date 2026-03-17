@@ -1,22 +1,43 @@
-import java.util.Scanner;
+// Program to check whether a number is prime
 
-// Program to convert Celsius to Fahrenheit
+import java.util.Scanner;
 
 class level3a {
     public static void main(String[] args) {
 
+        // Create Scanner object
         Scanner input = new Scanner(System.in);
 
-        double celsius;
-        double fahrenheitResult;
+        // Take number input
+        System.out.print("Enter a number: ");
+        int number = input.nextInt();
 
-        System.out.print("Enter Temperature in Celsius: ");
-        celsius = input.nextDouble();
+        // Boolean variable to track prime status
+        boolean isPrime = true;
 
-        fahrenheitResult = (celsius * 9 / 5) + 32;
+        // Prime numbers are greater than 1
+        if (number <= 1) {
+            isPrime = false;
+        } else {
 
-        System.out.println("The " + celsius + " celsius is " + fahrenheitResult + " fahrenheit");
+            // Loop to check divisibility
+            for (int i = 2; i < number; i++) {
 
+                if (number % i == 0) {
+                    isPrime = false;
+                    break;
+                }
+            }
+        }
+
+        // Display result
+        if (isPrime) {
+            System.out.println(number + " is a Prime Number.");
+        } else {
+            System.out.println(number + " is not a Prime Number.");
+        }
+
+        // Close scanner
         input.close();
     }
 }

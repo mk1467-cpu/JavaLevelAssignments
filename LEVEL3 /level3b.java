@@ -1,26 +1,42 @@
-import java.util.Scanner;
+// Program to check if a number is an Armstrong number
 
-// Program to swap two numbers
+import java.util.Scanner;
 
 class level3b {
     public static void main(String[] args) {
 
+        // Create Scanner object
         Scanner input = new Scanner(System.in);
 
-        int number1, number2, temp;
+        // Take input number
+        System.out.print("Enter a number: ");
+        int number = input.nextInt();
 
-        System.out.print("Enter First Number: ");
-        number1 = input.nextInt();
+        // Store original number
+        int originalNumber = number;
 
-        System.out.print("Enter Second Number: ");
-        number2 = input.nextInt();
+        // Initialize sum
+        int sum = 0;
 
-        temp = number1;
-        number1 = number2;
-        number2 = temp;
+        // Loop to extract digits
+        while (number != 0) {
 
-        System.out.println("The swapped numbers are " + number1 + " and " + number2);
+            int digit = number % 10;
 
+            // Cube of digit
+            sum += digit * digit * digit;
+
+            number = number / 10;
+        }
+
+        // Check Armstrong condition
+        if (sum == originalNumber) {
+            System.out.println(originalNumber + " is an Armstrong Number.");
+        } else {
+            System.out.println(originalNumber + " is not an Armstrong Number.");
+        }
+
+        // Close scanner
         input.close();
     }
 }

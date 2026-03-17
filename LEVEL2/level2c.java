@@ -1,30 +1,36 @@
-import java.util.Scanner;
+// Program to find factors of a number
 
-// Program to understand operator precedence
+import java.util.Scanner;
 
 class level2c {
     public static void main(String[] args) {
 
+        // Create Scanner object
         Scanner input = new Scanner(System.in);
 
-        int a, b, c;
+        // Take user input
+        System.out.print("Enter a number: ");
+        int number = input.nextInt();
 
-        System.out.print("Enter value of a: ");
-        a = input.nextInt();
+        // Check for positive integer
+        if (number > 0) {
 
-        System.out.print("Enter value of b: ");
-        b = input.nextInt();
+            System.out.println("Factors of " + number + " are:");
 
-        System.out.print("Enter value of c: ");
-        c = input.nextInt();
+            // Loop from 1 to number
+            for (int i = 1; i < number; i++) {
 
-        int result1 = a + b * c;
-        int result2 = a * b + c;
-        int result3 = c + a / b;
-        int result4 = a % b + c;
+                // Check divisibility
+                if (number % i == 0) {
+                    System.out.println(i);
+                }
+            }
 
-        System.out.println("The results of Int Operations are " + result1 + ", " + result2 + ", " + result3 + ", and " + result4);
+        } else {
+            System.out.println("Please enter a positive integer.");
+        }
 
+        // Close scanner
         input.close();
     }
 }

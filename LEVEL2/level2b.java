@@ -1,31 +1,27 @@
-import java.util.Scanner;
+// Program to print multiplication table from 6 to 9
 
-// Program to compute area of triangle
+import java.util.Scanner;
 
 class level2b {
     public static void main(String[] args) {
 
+        // Create Scanner object
         Scanner input = new Scanner(System.in);
 
-        double baseCm, heightCm;
-        double areaSquareCm, areaSquareInch;
-        double conversionFactor = 2.54;
+        // Take number input
+        System.out.print("Enter a number: ");
+        int number = input.nextInt();
 
-        System.out.print("Enter Base in cm: ");
-        baseCm = input.nextDouble();
+        // Loop from 6 to 9
+        for (int i = 6; i <= 9; i++) {
 
-        System.out.print("Enter Height in cm: ");
-        heightCm = input.nextDouble();
+            int result = number * i;
 
-        areaSquareCm = 0.5 * baseCm * heightCm;
+            // Print multiplication
+            System.out.println(number + " * " + i + " = " + result);
+        }
 
-        double baseInch = baseCm / conversionFactor;
-        double heightInch = heightCm / conversionFactor;
-
-        areaSquareInch = 0.5 * baseInch * heightInch;
-
-        System.out.println("The Area of the triangle in sq in is " + areaSquareInch + " and sq cm is " + areaSquareCm);
-
+        // Close scanner
         input.close();
     }
 }
